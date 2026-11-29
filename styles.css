@@ -270,3 +270,16 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; color: var(--ink); }
     .wrap { padding: 0 16px; }
     .display { font-size: clamp(2.6rem, 14vw, 3.4rem); }
 }
+
+/* ===== Design polish ===== */
+.hero .lede { color: #dde2da; }
+.hero-inner { text-shadow: 0 2px 18px rgba(10,11,13,.95), 0 0 6px rgba(10,11,13,.8); }
+.hero-actions { text-shadow: none; }
+
+/* Finishing details */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--brand); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.btn { letter-spacing: .01em; }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
