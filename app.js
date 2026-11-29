@@ -6,9 +6,9 @@
 const CONFIG = {
   facilityQuery: "modern gym interior dark",
   web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
-  ownerEmail: "hello@pulseathletic.ca",
+  ownerEmail: "hello@pulseathletic.example",
   businessName: "PULSE Athletic Club",
-  phone: "(905) 555-7857",
+  phone: "(905) 555-0157",
 };
 
 /* ---------- Programs ---------- */
@@ -212,6 +212,11 @@ async function submitTrial(formData) {
   if (formData.get("botcheck")) return; // honeypot
 
   if (!CONFIG.web3formsKey || CONFIG.web3formsKey === KEY_PLACEHOLDER) {
+    // Demo sites use .example addresses: confirm on screen instead of opening an email app
+    if (/\.example$/.test(CONFIG.ownerEmail)) {
+      toast("Demo only: nothing was sent. On a live site, this goes to the business.");
+      return;
+    }
     const subject = encodeURIComponent(`Free trial request — ${formData.get("name") || ""}`);
     const body = encodeURIComponent([...formData.entries()].filter(([k]) => k !== "botcheck").map(([k, v]) => `${k}: ${v}`).join("\n"));
     window.location.href = `mailto:${CONFIG.ownerEmail}?subject=${subject}&body=${body}`;
