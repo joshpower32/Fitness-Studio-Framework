@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,7 @@
     <meta name="description" content="Hamilton's strength floor, engine room, and movement studio under one roof. 60+ classes a week, expert coaches, 24/7 open gym. Start your 7-day free trial.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://images.pexels.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
     {
@@ -22,8 +20,10 @@
       "address": { "@type": "PostalAddress", "streetAddress": "77 King William St", "addressLocality": "Hamilton", "addressRegion": "ON", "postalCode": "L8R 1A2", "addressCountry": "CA" }
     }
     </script>
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -43,10 +43,13 @@
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
+
     <!-- ===== Hero (three.js particle wave behind) ===== -->
     <section class="hero" id="hero">
         <canvas id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-fade" aria-hidden="true"></div>
+        <button type="button" class="ps-motion-btn ps-motion-hero" data-motion-toggle><span data-motion-icon aria-hidden="true">&#10074;&#10074;</span><span data-motion-label>Pause motion</span></button>
         <div class="wrap hero-inner">
             <p class="eyebrow" data-fx>King William St · Hamilton, Ontario</p>
             <h1 class="display" data-fx data-fx-delay="80">Find Your<br><span class="volt">Pulse</span></h1>
@@ -151,7 +154,7 @@
                 <h2 class="display-sm">7 Days on Us</h2>
                 <p class="section-sub">Tell us what you're into — we'll set you up and give you the tour.</p>
             </div>
-            <form id="trialForm" class="trial-form" data-fx>
+            <form id="trialForm" class="trial-form" data-fx data-consent-purpose="set up my free trial and contact me about it" data-consent-marketing>
                 <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="form-row">
                     <div class="form-group">
@@ -234,14 +237,12 @@
                 </div>
             </div>
             <div class="map-embed" data-fx>
-                <div class="map-fallback" aria-hidden="true">
-                    <p><strong>PULSE Athletic Club</strong><br>77 King William St, Hamilton, ON</p>
-                    <a class="btn btn-ghost" href="https://www.google.com/maps?q=77+King+William+St,+Hamilton,+ON" target="_blank" rel="noopener">Open in Google Maps</a>
-                </div>
-                <iframe src="https://www.google.com/maps?q=77+King+William+St,+Hamilton,+ON&output=embed" title="Map to PULSE Athletic Club, 77 King William St, Hamilton" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <div class="ps-map"><div class="cc-embed" data-consent="functional" data-embed-src="https://www.google.com/maps?q=77+King+William+St,+Hamilton,+ON&output=embed" data-embed-name="the map" data-embed-title="Map to PULSE Athletic Club, 77 King William St, Hamilton" data-fallback-href="https://www.google.com/maps/search/?api=1&amp;query=77+King+William+St,+Hamilton,+ON" data-fallback-text="Open in Google Maps"></div></div>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- ===== Footer ===== -->
     <footer class="footer">
@@ -255,6 +256,8 @@
                 </p>
             </div>
         </div>
+    
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Toast ===== -->
@@ -263,5 +266,10 @@
     <script src="app.js"></script>
     <script src="fx.js"></script>
     <script type="module" src="three-scene.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="motion-toggle.js"></script>
+    <script src="dialog-a11y.js"></script>
 </body>
 </html>

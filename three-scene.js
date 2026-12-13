@@ -3,8 +3,7 @@
 
    A volt-green particle field rolling like a slow wave, with subtle
    camera parallax toward the cursor. Self-hosted look, no Spline,
-   no watermark, ~zero dependencies (three.js is fetched from jsdelivr
-   and cached by the browser).
+   no watermark, ~zero dependencies (three.js is self-hosted in vendor/).
 
    Guardrails:
    - skips entirely on prefers-reduced-motion (CSS gradient stays)
@@ -22,7 +21,7 @@ if (canvas && !reduced) {
 }
 
 async function init() {
-  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  const THREE = await import("./vendor/three.module.js");
 
   const hero = canvas.parentElement;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
@@ -93,7 +92,7 @@ async function init() {
   const pos = geo.attributes.position;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (!heroVisible || document.hidden) return;
+    if (!heroVisible || document.hidden || (window.PSMotion && window.PSMotion.paused())) return;
     const time = t * 0.00045;
     for (let p = 0; p < count; p++) {
       const x = base[p * 2], z = base[p * 2 + 1];

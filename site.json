@@ -1,0 +1,88 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit. After editing: python3 <path>/_compliance-kit/build.py .",
+  "demo": false,
+  "last_updated": "December 13, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "PULSE Athletic Club",
+    "address": [
+      "77 King William St",
+      "Hamilton, ON"
+    ],
+    "city": "Hamilton",
+    "province": "Ontario",
+    "phone": "(905) 555-0157",
+    "email": "hello@pulseathletic.example"
+  },
+  "hosting": {
+    "name": "Netlify",
+    "policy": "https://www.netlify.com/privacy/"
+  },
+  "third_parties": [
+    {
+      "name": "Netlify",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://www.netlify.com/privacy/"
+    },
+    {
+      "name": "Web3Forms",
+      "purpose": "Delivers messages from our website forms to our email inbox.",
+      "policy": "https://web3forms.com/dpa"
+    },
+    {
+      "name": "Pexels",
+      "purpose": "Serves some of the photos on this website from its image servers.",
+      "policy": "https://www.pexels.com/privacy-policy/"
+    },
+    {
+      "name": "Google Maps",
+      "purpose": "Shows our location on an embedded map, only if you allow functional content.",
+      "policy": "https://policies.google.com/privacy"
+    }
+  ],
+  "forms": [
+    {
+      "name": "Free trial form",
+      "fields": "your name, phone, email, the classes you're interested in, the best time to reach you and any notes (please don't include health or injury details; tell your coach in person)",
+      "marketing": true
+    }
+  ],
+  "embeds": [
+    {
+      "provider": "Google Maps",
+      "purpose": "Shows an interactive map of our location.",
+      "policy": "https://policies.google.com/technologies/cookies"
+    }
+  ],
+  "booking": {
+    "enabled": false
+  },
+  "refunds": {
+    "enabled": false
+  },
+  "motion_toggle": true,
+  "theme": {
+    "bg": "#0a0b0d",
+    "surface": "#101216",
+    "ink": "#f2f4f0",
+    "muted": "#9aa09b",
+    "line": "#23262d",
+    "brand": "#d6f851",
+    "on_brand": "#111111",
+    "link": "#d6f851",
+    "focus": "#d6f851",
+    "font_head": "\"Archivo Black\", \"Arial Black\", system-ui, sans-serif",
+    "font_body": "\"Archivo\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "form_accent": "#d6f851",
+    "form_error": "#ffa799",
+    "fonts_css": "fonts.css"
+  },
+  "upgrade": {
+    "forms": {
+      "trialForm": {
+        "purpose": "set up my free trial and contact me about it",
+        "marketing": true
+      }
+    }
+  }
+}

@@ -59,3 +59,23 @@ Free tier = 250 submissions/month per key. **Fallback:** with no key set, the fo
 ## Selling this template
 
 This is the **premium tier** demo — position it against $5–10k agency builds. The 3D hero and micro-interactions are what clients point at when they say "expensive." Sells to gyms, studios, and trainers as-is; the same `fx.js` + hero recipe can premium-ify any other PowerStudio framework (see the playbook).
+
+## Legal pages, consent & accessibility (PowerStudio compliance kit)
+
+Settings live in `site.json`. After editing it, rebuild the legal pages:
+
+```bash
+python3 ../_compliance-kit/build.py .
+```
+
+- **Pages:** `privacy.html`, `terms.html`, `cookies.html`, `accessibility.html`, all linked in the footer with a **Cookie settings** button.
+- **Cookie consent:** an opt-in banner where "Reject" is as prominent as "Accept", plus a preferences dialog (`consent.js`).
+- **Forms:** every form has a required, unticked privacy-consent checkbox (added by `form-consent.js`), plus a separate, unticked marketing opt-in (CASL). Each submission email includes the consent and its timestamp, which is your record of consent.
+- **Map:** the Google Map only loads after consent. Until then there's a "Load the map" placeholder with an "Open in Google Maps" link.
+- **Motion:** a "Pause motion" button stops the 3D hero, the marquee and looping video (WCAG 2.2.2). Motion starts paused if the visitor has reduced motion turned on.
+- **three.js** is self-hosted in `vendor/` instead of loaded from a CDN.
+- **Fonts** are self-hosted (`fonts.css`, `assets/fonts/`), so the site makes no Google requests.
+- **Modals and drawers** (`dialog-a11y.js`): focus moves in when they open, Tab stays inside, Esc closes them, focus returns to where you were, and the page behind can't be reached.
+- **Accessibility:** passes an automated axe scan (WCAG 2.2 AA + best practices) with 0 violations, on desktop and mobile, on the home page and every legal page.
+
+**Before going live:** the client must read and approve every policy (they're plain-language templates, not legal advice). Replace the placeholder business details and any sample testimonials. Set `"demo"` correctly in `site.json`, then rebuild.
